@@ -89,7 +89,7 @@ for how the two fit together.
 ## Install
 
 ```bash
-npm install @idfkit/core @idfkit/schemas
+npm install @idfkit/idfkit
 ```
 
 Static per-version field types are opt-in and installed by name, so nobody pays
@@ -97,13 +97,13 @@ Static per-version field types are opt-in and installed by name, so nobody pays
 below works without them, untyped.
 
 ```bash
-npm install --save-dev @idfkit/types-v26-1
+npm install @idfkit/idfkit && npm install --save-dev @idfkit/types-v26-1
 ```
 
 ## Quickstart
 
 ```ts
-import { loadIdf, saveIdf } from '@idfkit/core/node';
+import { loadIdf, saveIdf } from '@idfkit/idfkit/node';
 import type { TypeMap } from '@idfkit/types-v26-1';
 
 const doc = await loadIdf<TypeMap>('model.idf');
@@ -121,7 +121,7 @@ await saveIdf(doc, 'model-renamed.idf');
 In a browser, load the schema yourself and keep the parse synchronous:
 
 ```ts
-import { parseIdf, SchemaBundle, httpSource } from '@idfkit/core';
+import { parseIdf, SchemaBundle, httpSource } from '@idfkit/idfkit';
 
 const bundle = new SchemaBundle(httpSource('/schemas/'));
 const schema = await bundle.load('26.1.0');
